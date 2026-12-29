@@ -153,7 +153,16 @@ async function addPlugin(name) {
       return d.tag === 'example'
     })
     .map(function (d) {
-      return d.description.replace(/^\r?\n|\r?\n$/g, '')
+      return d.source
+        .slice(1)
+        .filter(function (line) {
+          return !line.tokens.end
+        })
+        .map(function (line) {
+          return line.source.replace(/^[^\S\r\n]*\* ?/, '')
+        })
+        .join('\n')
+        .replace(/^\r?\n|\r?\n$/g, '')
     })
 
   let index = -1
